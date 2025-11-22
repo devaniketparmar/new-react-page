@@ -1,0 +1,349 @@
+.navbar {
+    width: 100%;
+    height: 8rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 8rem;
+    box-sizing: border-box;
+    background-color: rgba(255, 255, 255, 0.65);
+    backdrop-filter: blur(0px);
+    -webkit-backdrop-filter: blur(0px);
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    transition: all 0.3s ease-in-out;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0);
+}
+
+.navbar-container {
+    width: 100%;
+    max-width: 120rem;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo-container {
+    background-color: #506052;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+}
+
+.logo-container img {
+    width: 2rem;
+    height: 2rem;
+    filter: brightness(0) invert(1);
+}
+
+/* Sticky Navbar Styles with Blur Effect */
+.navbar.sticky {
+    background-color: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    height: 7rem;
+    box-shadow: 0 2px 20px rgba(0, 0, 0, 0.05);
+}
+
+.navbar-left {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    transition: all 0.3s ease-in-out;
+}
+
+.logo-icon {
+    width: 4rem;
+    height: 4rem;
+    transition: all 0.3s ease-in-out;
+}
+
+.navbar.sticky .logo-icon {
+    width: 3.5rem;
+    height: 3.5rem;
+}
+
+.logo-text {
+    font-size: 2.8rem;
+    font-weight: 600;
+    color: #2d2d2d;
+    transition: all 0.3s ease-in-out;
+    margin: 0;
+}
+
+.navbar.sticky .logo-text {
+    font-size: 2.4rem;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 4rem;
+    transition: all 0.3s ease-in-out;
+    margin: 0;
+    padding: 0;
+}
+
+.navbar.sticky .nav-links {
+    gap: 3.5rem;
+}
+
+.nav-links li a {
+    text-decoration: none;
+    font-size: 1.8rem;
+    color: #555555;
+    transition: all 0.2s ease-in-out;
+    font-weight: 500;
+}
+
+.navbar.sticky .nav-links li a {
+    font-size: 1.6rem;
+}
+
+.nav-links li a:hover {
+    color: #2d2d2d;
+}
+
+.appointment-btn {
+    background: #506052;
+    color: white;
+    padding: 1.2rem 2.8rem;
+    border-radius: 1.2rem;
+    font-size: 1.8rem;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease-in-out;
+}
+
+.navbar.sticky .appointment-btn {
+    padding: 1rem 2.4rem;
+    font-size: 1.6rem;
+}
+
+.appointment-btn:hover {
+    opacity: 0.9;
+    transform: translateY(-2px);
+}
+
+/* Add padding to body to prevent content from being hidden behind fixed navbar */
+body {
+    padding-top: 8rem;
+}
+
+.navbar.sticky+* {
+    margin-top: 7rem;
+}
+
+/* Mobile Menu Icon */
+.mobile-menu-icon {
+    display: none;
+    cursor: pointer;
+    z-index: 1100;
+}
+
+/* Mobile Menu Overlay */
+.mobile-menu-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.7);
+    /* Semi-transparent light-white */
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    z-index: 1050;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease-in-out, visibility 0.3s ease-in-out;
+    display: flex;
+    justify-content: flex-end;
+    /* Align menu to right if using slide-in */
+}
+
+.mobile-menu-overlay.open {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Mobile Menu Content */
+.mobile-menu-content {
+    width: 100%;
+    height: 100%;
+    background: #fff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    transform: translateY(-100%);
+    /* Slide from top */
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    position: relative;
+}
+
+.mobile-menu-content.open {
+    transform: translateY(0);
+}
+
+.mobile-menu-header {
+    position: absolute;
+    top: 2rem;
+    left: 2rem;
+    right: 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.close-icon {
+    cursor: pointer;
+    padding: 0.5rem;
+}
+
+.mobile-nav-links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3rem;
+    width: 100%;
+}
+
+.mobile-nav-links li a {
+    font-size: 2.4rem;
+    color: #333;
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.2s;
+}
+
+.mobile-nav-links li a:hover {
+    color: #506052;
+}
+
+.mobile-btn {
+    margin-top: 4rem;
+    width: 80%;
+    max-width: 300px;
+    text-align: center;
+}
+
+/* --------------------
+   Responsive (Mobile)
+----------------------*/
+@media (max-width: 1024px) {
+    .navbar {
+        padding: 0 4rem;
+    }
+
+    .nav-links {
+        gap: 2rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .navbar {
+        padding: 0 2rem;
+        height: 7rem;
+        background: rgba(255, 255, 255, 0.9);
+        backdrop-filter: blur(5px);
+        -webkit-backdrop-filter: blur(5px);
+    }
+
+    .logo-container {
+        padding: 0.5rem;
+    }
+
+    .logo-container img {
+        width: 2rem;
+        height: 2rem;
+    }
+
+    .navbar.sticky {
+        height: 6rem;
+        backdrop-filter: blur(15px);
+        -webkit-backdrop-filter: blur(15px);
+    }
+
+    .desktop-nav,
+    .desktop-btn {
+        display: none;
+    }
+
+    .mobile-menu-icon {
+        display: block;
+    }
+
+    .logo-text {
+        font-size: 2.4rem;
+    }
+
+    .navbar.sticky .logo-text {
+        font-size: 2rem;
+    }
+
+    body {
+        padding-top: 7rem;
+    }
+
+    .navbar.sticky+* {
+        margin-top: 6rem;
+    }
+}
+
+/* For very small screens */
+@media (max-width: 480px) {
+    .navbar {
+        padding: 0 1.5rem;
+        height: 6rem;
+    }
+
+    .logo-container {
+        padding: 0.5rem;
+    }
+
+    .logo-container img {
+        width: 2rem;
+        height: 2rem;
+    }
+
+    .navbar.sticky {
+        height: 5.5rem;
+    }
+
+    .logo-text {
+        font-size: 2rem;
+    }
+
+    .navbar.sticky .logo-text {
+        font-size: 1.8rem;
+    }
+
+    body {
+        padding-top: 6rem;
+    }
+
+    .navbar.sticky+* {
+        margin-top: 5.5rem;
+    }
+}
+
+/* Fallback for browsers that don't support backdrop-filter */
+@supports not (backdrop-filter: blur(10px)) {
+    .navbar.sticky {
+        background: rgba(255, 255, 255, 0.98);
+    }
+
+    .navbar {
+        background: rgba(255, 255, 255, 0.95);
+    }
+}

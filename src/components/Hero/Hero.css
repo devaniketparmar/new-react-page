@@ -1,0 +1,273 @@
+.hero-section {
+    width: 100%;
+    padding: 8rem 10rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-sizing: border-box;
+    background: #fff;
+    overflow: hidden;
+    position: relative;
+    /* Prevent overflow */
+}
+
+.hero-container {
+    width: 100%;
+    max-width: 120rem;
+    margin: 0 auto;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.hero-left {
+    width: 45%;
+}
+
+.hero-title {
+    font-size: 5.6rem;
+    font-weight: 400;
+    line-height: 1.2;
+    color: #1f1f1f;
+    margin-bottom: 2.4rem;
+}
+
+.highlight {
+    color: #6c7a6c;
+    font-weight: 500;
+}
+
+.hero-subtext {
+    font-size: 1.6rem;
+    color: #666;
+    line-height: 1.6;
+    margin-bottom: 2.4rem;
+    max-width: 38rem;
+}
+
+.hero-divider {
+    width: 100%;
+    height: 1px;
+    background: #e0e0e0;
+    margin: 3.2rem 0;
+    max-width: 38rem;
+}
+
+.hero-btn {
+    padding: 1.4rem 3.2rem;
+    background: #506052;
+    border: none;
+    color: white;
+    border-radius: 0.8rem;
+    font-size: 1.6rem;
+    cursor: pointer;
+    font-weight: 500;
+    transition: background 0.3s ease;
+}
+
+.hero-btn:hover {
+    background: #445546;
+}
+
+/* -------------- RIGHT SIDE -------------- */
+
+.hero-right {
+    width: 50%;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.hero-shape {
+    width: 120%;
+    height: 120%;
+    top: -10%;
+    left: -10%;
+    transform: rotate(-10deg);
+}
+
+.image-wrapper {
+    /* position: relative; */
+    border-radius: 2rem;
+    overflow: hidden;
+    box-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.1);
+}
+
+.hero-image {
+    width: 100%;
+    display: block;
+    border-radius: 2rem;
+}
+
+/* Camera Icon with Custom Shape */
+.camera-icon-wrapper {
+    /* position: absolute;
+    top: 0;
+    right: 0; */
+
+    position: absolute;
+    top: -2rem;
+    right: -2rem;
+    background: #fff;
+    border-radius: 50%;
+    padding: 1rem;
+}
+
+.camera-shape {
+    border-radius: 1.5rem 1.5rem 1.5rem 0.5rem;
+    /* Custom shape for camera */
+    box-shadow: 0 0.4rem 1.2rem rgba(0, 0, 0, 0.1);
+    background-color: #506052;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+}
+
+.camera-shape a:hover {
+    cursor: pointer;
+    opacity: 0.8;
+    transition: opacity 0.3s ease;
+    border-radius: 50%;
+    box-shadow: 0 0.4rem 1.2rem '#506052';
+    /* border: 1px solid #506052; */
+}
+
+.camera-icon {
+    width: 2rem;
+    height: 2rem;
+    filter: brightness(0) invert(1);
+}
+
+/* Avatar Box with Custom Shape */
+.avatar-box {
+    position: absolute;
+    bottom: -1rem;
+    left: -5rem;
+}
+
+.avatar-shape {
+    /* display: flex; */
+    /* align-items: center; */
+    background: white;
+    padding: 1.4rem 2.2rem;
+    border-radius: 0.5rem 1.5rem 1.5rem 1.5rem;
+    /* Custom shape for avatar box */
+    /* box-shadow: 0 0.4rem 1.5rem rgba(0, 0, 0, 0.1); */
+    gap: 1.5rem;
+}
+
+.avatar-group {
+    display: flex;
+}
+
+.avatar {
+    width: 3.4rem;
+    height: 3.4rem;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 0.2rem solid white;
+    margin-left: -0.8rem;
+}
+
+.avatar-group img:first-child {
+    margin-left: 0;
+}
+
+.avatar-text {
+    font-size: 1.4rem;
+    color: #555;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+/* ------------------ Responsive ------------------ */
+@media (max-width: 1024px) {
+    .hero-section {
+        padding: 6rem 4rem;
+    }
+
+    .hero-title {
+        font-size: 4.8rem;
+    }
+}
+
+@media (max-width: 900px) {
+    .hero-container {
+        flex-direction: column;
+        gap: 4rem;
+    }
+
+    .hero-left,
+    .hero-right {
+        width: 100%;
+    }
+
+    .hero-left {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .hero-title {
+        font-size: 4rem;
+        text-align: center;
+    }
+
+    .hero-subtext {
+        text-align: center;
+        margin: 0 auto 2.4rem;
+    }
+
+    .hero-divider {
+        margin: 2.4rem auto;
+    }
+
+    .hero-btn {
+        display: block;
+        margin: 0 auto;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-section {
+        padding: 3.2rem 1.6rem;
+    }
+
+    .hero-title {
+        font-size: 3.2rem;
+    }
+
+    .avatar-shape {
+        padding: 1.2rem 1.8rem;
+        gap: 1.2rem;
+    }
+
+    .avatar {
+        width: 3rem;
+        height: 3rem;
+    }
+
+    .avatar-text {
+        font-size: 1.3rem;
+    }
+
+    .camera-shape {
+        padding: 1.2rem;
+    }
+
+    .camera-icon {
+        width: 1.8rem;
+        height: 1.8rem;
+    }
+
+    .avatar-box {
+        position: absolute;
+        bottom: -2rem;
+        left: -1rem;
+    }
+}
